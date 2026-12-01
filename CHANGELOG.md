@@ -4,6 +4,8 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
 ### Adicionado
 
 - Várias caixas: `[[caixas]]` na config, cada uma com o seu domínio, os seus
@@ -60,5 +62,6 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   `/etc/resolv.conf` (sem ele, registros SPF grandes voltam truncados e o
   DMARC não recusaria remetente falsificado).
 
-[Unreleased]: https://github.com/LLawli/carteiro/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/LLawli/carteiro/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LLawli/carteiro/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/LLawli/carteiro/releases/tag/v0.1.0
