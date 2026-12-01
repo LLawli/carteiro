@@ -42,12 +42,18 @@ O pacote cria o usuário `carteiro`, instala o binário em `/usr/bin`, as units
 systemd e um `/etc/carteiro/carteiro.toml` para editar. Não liga nada
 sozinho.
 
+O binário é estático (musl), então o tarball roda em qualquer Linux. Também
+há imagem de container FROM scratch (~4 MB) para as duas arquiteturas,
+`ghcr.io/llawli/carteiro:<versão>`. Antes de usar, leia o
+[Containerfile](Containerfile): em container, o carteiro precisa ver o IP
+real de quem conecta.
+
 <details>
 <summary>À mão, pelo tarball</summary>
 
 ```sh
-tar -xzf carteiro-v<versão>-x86_64-unknown-linux-gnu.tar.gz
-cd carteiro-v<versão>-x86_64-unknown-linux-gnu
+tar -xzf carteiro-v<versão>-x86_64-unknown-linux-musl.tar.gz
+cd carteiro-v<versão>-x86_64-unknown-linux-musl
 sudo useradd --system --home-dir /var/lib/carteiro --shell /usr/sbin/nologin carteiro
 sudo install -m 0755 carteiro /usr/local/bin/carteiro
 sudo install -d -m 0755 /etc/carteiro /usr/local/lib/carteiro

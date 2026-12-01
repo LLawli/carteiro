@@ -1,0 +1,10 @@
+# Contexto do Containerfile: o código, e dist/imagem/ no release.
+target/
+.git/
+.jj/
+dist/*
+!dist/imagem/
+*.env
+cliente*.json
+client_secret*.json
+token*.json

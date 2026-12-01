@@ -10,6 +10,7 @@ dist=${2:-dist}
 versao=${tag#v}
 repo=https://github.com/LLawli/carteiro
 baixar="$repo/releases/download/$tag"
+imagem=ghcr.io/llawli/carteiro
 
 secao=$(awk -v cab="## [$versao]" '
   index($0, "## [") == 1 { if (dentro) exit; if (index($0, cab) == 1) { dentro = 1; next } }
@@ -42,13 +43,17 @@ sudo dnf install $baixar/carteiro-${versao}-1.x86_64.rpm
 Tarball (instalação à mão, ver o README):
 
 \`\`\`sh
-curl -LO $baixar/carteiro-v${versao}-x86_64-unknown-linux-gnu.tar.gz
-tar -xzf carteiro-v${versao}-x86_64-unknown-linux-gnu.tar.gz
+curl -LO $baixar/carteiro-v${versao}-x86_64-unknown-linux-musl.tar.gz
+tar -xzf carteiro-v${versao}-x86_64-unknown-linux-musl.tar.gz
 \`\`\`
 
 Do código: \`cargo install --locked --git $repo --tag $tag\`
 
-Em arm64, troque \`amd64\`/\`x86_64\` por \`arm64\`/\`aarch64\`. Depois de
+Imagem FROM scratch, amd64 e arm64 (o caminho recomendado continua sendo o
+pacote com a unit systemd; ver o Containerfile): \`docker pull $imagem:$versao\`
+
+O binário é estático (musl) e roda em qualquer Linux. Em arm64, troque
+\`amd64\`/\`x86_64\` por \`arm64\`/\`aarch64\`. Depois de
 instalar, siga o README: credenciais do Google, config e DNS.
 
 ## sha256

@@ -15,14 +15,25 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `carteiro autorizar --escutar ENDEREÇO:PORTA --retorno https://URL`: o
   login no Google feito em outro aparelho, com o retorno passando por um
   proxy reverso (cliente OAuth "Web application").
+- Imagem de container FROM scratch (~4 MB) no GHCR a cada release, para
+  amd64 e arm64 (`ghcr.io/llawli/carteiro:<versão>`), montada com os mesmos
+  binários dos pacotes.
 
 ### Mudado
 
+- Os binários do release (tarball, .deb, .rpm) são estáticos, com musl
+  (`*-unknown-linux-musl`), e rodam em qualquer Linux sem depender da glibc.
+  O Containerfile também compila assim.
 - `carteiro_token_ok` ganhou o label `caixa` (uma série por caixa). Um
   alerta com `max(carteiro_token_ok)` deixa de ver uma caixa quebrada ao lado
   de uma boa: use `max by (caixa) (1 - carteiro_token_ok) > 0`.
 - A config de uma caixa só (`dominio`, `enderecos`, `cliente_oauth` e `token`
   no topo) continua valendo e vira a caixa `principal`.
+
+### Segurança
+
+- `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620) e `url` 2.5.9
+  (RUSTSEC-2026-0592), só no lockfile.
 
 ## [0.1.0] - 2026-11-13
 

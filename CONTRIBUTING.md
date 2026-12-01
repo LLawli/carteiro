@@ -41,9 +41,11 @@ scripts/empacotar.sh <binário> <versão> <alvo>   # tarball, .deb, .rpm e sha25
 3. Commit, e a tag: `git tag -a v<versão> -m v<versão>` e
    `git push origin v<versão>`.
 
-O workflow `release` compila em x86_64 e aarch64, testa, empacota e publica
-o release com a seção da versão no CHANGELOG, as instruções de instalação e
-os sha256. A tag precisa bater com a versão do `Cargo.toml`, ou o workflow
+O workflow `release` compila em x86_64 e aarch64, testa, empacota, publica a
+imagem `ghcr.io/llawli/carteiro:<versão>` (e `latest`) para as duas
+arquiteturas e cria o release com a seção da versão no CHANGELOG, as
+instruções de instalação e os sha256. No primeiro release com imagem, o
+pacote nasce privado no GHCR: torne-o público em Packages, Package settings. A tag precisa bater com a versão do `Cargo.toml`, ou o workflow
 para.
 
 ## Revisão de PR
