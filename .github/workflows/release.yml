@@ -54,7 +54,7 @@ jobs:
       - name: O binário é estático (a imagem é FROM scratch)
         run: |
           bin="target/${{ matrix.alvo }}/release/carteiro"
-          file "$bin" | tee /dev/stderr | grep -Eq 'static(-pie)? linked'
+          file "$bin" | tee /dev/stderr | grep -Eq '(statically|static-pie) linked'
           "$bin" --version
       - name: nfpm (conferido pelo checksums.txt do release)
         env:
